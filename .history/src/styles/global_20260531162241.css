@@ -1,0 +1,156 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f4f6f9;
+	padding: 30px;
+	color: #333;
+}
+
+h1 {
+	text-align: center;
+	margin-bottom: 30px;
+	color: #222;
+}
+
+.app-container {
+	max-width: 800px;
+	margin: auto;
+	background: white;
+	padding: 25px;
+	border-radius: 12px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	margin-bottom: 25px;
+}
+
+input,
+select {
+	padding: 12px;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	font-size: 16px;
+	outline: none;
+}
+
+input:focus,
+select:focus {
+	border-color: #007bff;
+}
+
+button {
+	padding: 10px 16px;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 15px;
+	font-weight: 600;
+	transition: 0.2s ease;
+}
+
+button:hover {
+	transform: translateY(-1px);
+	opacity: 0.9;
+}
+
+form button {
+	background-color: #007bff;
+	color: white;
+}
+
+.filter-buttons {
+	display: flex;
+	gap: 10px;
+	margin: 20px 0;
+}
+
+.filter-buttons button {
+	background-color: #e0e0e0;
+	color: #333;
+}
+
+.task-list {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.task-card {
+	background-color: #fafafa;
+	border: 1px solid #ddd;
+	padding: 20px;
+	border-radius: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.task-card.completed {
+	background-color: #e8f5e9;
+	border-color: #81c784;
+}
+
+.task-title {
+	font-size: 20px;
+	font-weight: bold;
+}
+
+.task-description {
+	color: #666;
+}
+
+.task-priority {
+	font-weight: 600;
+}
+
+.priority-high {
+	color: red;
+}
+
+.priority-medium {
+	color: orange;
+}
+
+.priority-low {
+	color: green;
+}
+
+.task-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+.delete-btn {
+	background-color: #dc3545;
+	color: white;
+}
+
+.toggle-btn {
+	background-color: #28a745;
+	color: white;
+}
+
+.stats {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 20px;
+	font-weight: bold;
+	font-size: 16px;
+}
+
+.empty-message {
+	text-align: center;
+	margin-top: 20px;
+	color: #777;
+	font-size: 18px;
+}

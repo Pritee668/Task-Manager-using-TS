@@ -1,0 +1,44 @@
+import { useState } from "react";
+import TaskCard from "./components/TaskCard";
+import { initialTasks } from "./data/tasks";
+import type { Task } from "./types/task";
+import TaskForm from "./components/TaskForm";
+import { useEffect } from "react";
+import { saaveTostorage, getFormStorage } from "./utils/storage";
+
+function App() {
+	const savedTasks = getFromStorage<Task[]>("tasks");
+
+	const [tasks, setTasks] = useState<Task[]>(savedTasks ?? initialTasks);
+	function deleteTask(id: number): void {
+		setTasks((prev) => prev.filter((task) => task.id !== id));
+	}
+
+	function addTask(task: Task): void {
+		setTasks((prev) => [...prev, task]);
+	}
+
+	function toggleTask(id: number): void {
+		setTasks((prev) =>
+			prev.map((task) =>
+				task.id === id ? { ...task, completed: !task.completed } : task,
+			),
+		);
+	}
+	return (
+		<div>
+			<h1>Smart Task Manager</h1>
+			<TaskForm onAdd={addTask} />
+			{tasks.map((task) => (
+				<TaskCard
+					key={task.id}
+					task={task}
+					onDelete={deleteTask}
+					onToggle={toggleTask}
+				/>
+			))}
+		</div>
+	);
+}
+
+export default App;
